@@ -1,0 +1,23 @@
+[project]
+name = "go2rtc-monitor"
+version = "0.1.0"
+description = "Passive go2rtc monitoring for Home Assistant"
+requires-python = ">=3.13"
+license = "MIT"
+
+[project.optional-dependencies]
+test = ["pytest>=8.3", "aiohttp>=3.11", "voluptuous>=0.15", "ruff>=0.12"]
+ha-test = ["pytest-homeassistant-custom-component"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+exclude = [".devtools", ".ha-source", ".ha-test313", ".venv"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+

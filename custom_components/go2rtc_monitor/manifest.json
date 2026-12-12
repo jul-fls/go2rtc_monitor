@@ -1,0 +1,14 @@
+{
+  "codeowners": [
+    "@jul-fls"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/jul-fls/go2rtc_monitor",
+  "domain": "go2rtc_monitor",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/jul-fls/go2rtc_monitor/issues",
+  "name": "go2rtc Monitor",
+  "requirements": [],
+  "version": "0.1.0"
+}

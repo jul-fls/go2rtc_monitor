@@ -1,0 +1,216 @@
+{
+  "title": "go2rtc Monitor",
+  "config": {
+    "step": {
+      "user": {
+        "title": "go2rtc Monitor",
+        "data": {
+          "name": "Instance name",
+          "url": "Base URL",
+          "installation": "Installation type",
+          "auth_type": "Authentication",
+          "username": "Username",
+          "password": "Password",
+          "token": "Bearer token or Frigate session cookie",
+          "verify_ssl": "Verify TLS certificate"
+        }
+      },
+      "preferences": {
+        "title": "Preferences",
+        "description": "After setup, use Configure to group streams and select existing devices.",
+        "data": {
+          "interval": "Polling interval (seconds)",
+          "association": "Device association",
+          "frigate_entry": "Frigate integration instance",
+          "metrics": "Metrics enabled by default",
+          "suffixes": "Fallback stream suffixes (optional)",
+          "excluded_agents": "Excluded user-agent substrings",
+          "excluded_networks": "Excluded client IP networks (CIDR)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot read the API. Check the URL, network and TLS.",
+      "invalid_auth": "Authentication rejected.",
+      "invalid_input": "Invalid URL or credentials.",
+      "invalid_network": "Invalid CIDR network."
+    },
+    "abort": {
+      "already_configured": "Instance already configured.",
+      "reconfigure_successful": "Reconfiguration successful.",
+      "reauth_successful": "Authentication updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Preferences",
+        "data": {
+          "interval": "Polling interval (seconds)",
+          "association": "Device association",
+          "frigate_entry": "Frigate integration instance",
+          "metrics": "Metrics enabled by default",
+          "suffixes": "Fallback stream suffixes (optional)",
+          "excluded_agents": "Excluded user-agent substrings",
+          "excluded_networks": "Excluded client IP networks (CIDR)"
+        }
+      },
+      "groups": {
+        "title": "Group streams",
+        "description": "For each stream, enter the same group name for one physical camera. The first stream in Frigate configuration is the main stream."
+      },
+      "devices": {
+        "title": "Associate devices",
+        "description": "Select an existing device for each group. Leave empty for automatic association or an independent device."
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot read the API. Check the URL, network and TLS.",
+      "invalid_auth": "Authentication rejected.",
+      "invalid_input": "Invalid URL or credentials.",
+      "invalid_network": "Invalid CIDR network."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "sessions": {
+        "name": "Viewing sessions"
+      },
+      "clients": {
+        "name": "Distinct IP clients"
+      },
+      "webrtc": {
+        "name": "WebRTC connections"
+      },
+      "mse": {
+        "name": "MSE connections"
+      },
+      "rtsp": {
+        "name": "RTSP connections"
+      },
+      "other": {
+        "name": "Other connections"
+      },
+      "unknown": {
+        "name": "Unidentified connections"
+      },
+      "internal": {
+        "name": "Internal connections"
+      },
+      "consumers": {
+        "name": "Total connections"
+      },
+      "producers": {
+        "name": "Active producers"
+      },
+      "incoming": {
+        "name": "Incoming bitrate"
+      },
+      "outgoing": {
+        "name": "Outgoing bitrate"
+      },
+      "viewer_outgoing": {
+        "name": "Viewing bitrate"
+      },
+      "video_codec": {
+        "name": "Video codec"
+      },
+      "audio_codec": {
+        "name": "Audio codec"
+      },
+      "protocols": {
+        "name": "Protocols"
+      },
+      "bytes_recv": {
+        "name": "Connected bytes received"
+      },
+      "bytes_send": {
+        "name": "Connected bytes sent"
+      },
+      "cameras": {
+        "name": "Cameras"
+      },
+      "streams": {
+        "name": "Streams"
+      },
+      "watched": {
+        "name": "Cameras being viewed"
+      },
+      "response_time": {
+        "name": "API response time"
+      }
+    },
+    "binary_sensor": {
+      "watching": {
+        "name": "Viewing active"
+      },
+      "main_active": {
+        "name": "Main stream active"
+      },
+      "secondary_active": {
+        "name": "Secondary stream active"
+      },
+      "stream_available": {
+        "name": "Stream available"
+      },
+      "api_available": {
+        "name": "API available"
+      }
+    }
+  },
+  "selector": {
+    "installation": {
+      "options": {
+        "auto": "Automatic",
+        "frigate": "Frigate",
+        "standalone": "Standalone go2rtc"
+      }
+    },
+    "auth_type": {
+      "options": {
+        "none": "None",
+        "basic": "HTTP Basic",
+        "bearer": "Bearer",
+        "frigate_cookie": "Frigate session cookie"
+      }
+    },
+    "association": {
+      "options": {
+        "auto": "Automatic",
+        "manual": "Manual",
+        "independent": "Independent devices"
+      }
+    },
+    "metrics": {
+      "options": {
+        "sessions": "Viewing sessions",
+        "clients": "Distinct IP clients",
+        "webrtc": "WebRTC connections",
+        "mse": "MSE connections",
+        "rtsp": "RTSP connections",
+        "other": "Other connections",
+        "unknown": "Unidentified connections",
+        "internal": "Internal connections",
+        "consumers": "Total connections",
+        "producers": "Active producers",
+        "incoming": "Incoming bitrate",
+        "outgoing": "Outgoing bitrate",
+        "viewer_outgoing": "Viewing bitrate",
+        "video_codec": "Video codec",
+        "audio_codec": "Audio codec",
+        "protocols": "Protocols",
+        "bytes_recv": "Connected bytes received",
+        "bytes_send": "Connected bytes sent",
+        "cameras": "Cameras",
+        "streams": "Streams",
+        "watched": "Cameras being viewed",
+        "response_time": "API response time",
+        "watching": "Viewing active",
+        "main_active": "Main stream active",
+        "secondary_active": "Secondary stream active",
+        "stream_available": "Stream available",
+        "api_available": "API available"
+      }
+    }
+  }
+}

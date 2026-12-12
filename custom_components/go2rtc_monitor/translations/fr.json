@@ -1,0 +1,216 @@
+{
+  "title": "go2rtc Monitor",
+  "config": {
+    "step": {
+      "user": {
+        "title": "go2rtc Monitor",
+        "data": {
+          "name": "Nom de l’instance",
+          "url": "URL de base",
+          "installation": "Type d’installation",
+          "auth_type": "Authentification",
+          "username": "Identifiant",
+          "password": "Mot de passe",
+          "token": "Jeton Bearer ou cookie de session Frigate",
+          "verify_ssl": "Vérifier le certificat TLS"
+        }
+      },
+      "preferences": {
+        "title": "Préférences",
+        "description": "Après ajout, utilisez Configurer pour regrouper les flux et sélectionner les appareils.",
+        "data": {
+          "interval": "Intervalle de rafraîchissement (secondes)",
+          "association": "Association des appareils",
+          "frigate_entry": "Instance de l’intégration Frigate",
+          "metrics": "Métriques activées par défaut",
+          "suffixes": "Suffixes de repli des flux (facultatifs)",
+          "excluded_agents": "Exclusions par fragment de user-agent",
+          "excluded_networks": "Réseaux IP clients exclus (CIDR)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de lire l’API. Vérifiez l’URL, le réseau et TLS.",
+      "invalid_auth": "Authentification refusée.",
+      "invalid_input": "URL ou identifiants invalides.",
+      "invalid_network": "Réseau CIDR invalide."
+    },
+    "abort": {
+      "already_configured": "Instance déjà configurée.",
+      "reconfigure_successful": "Reconfiguration terminée.",
+      "reauth_successful": "Authentification actualisée."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Préférences",
+        "data": {
+          "interval": "Intervalle de rafraîchissement (secondes)",
+          "association": "Association des appareils",
+          "frigate_entry": "Instance de l’intégration Frigate",
+          "metrics": "Métriques activées par défaut",
+          "suffixes": "Suffixes de repli des flux (facultatifs)",
+          "excluded_agents": "Exclusions par fragment de user-agent",
+          "excluded_networks": "Réseaux IP clients exclus (CIDR)"
+        }
+      },
+      "groups": {
+        "title": "Regrouper les flux",
+        "description": "Pour chaque flux, indiquez le même nom de groupe pour une même caméra physique. Le premier flux de la configuration Frigate est principal."
+      },
+      "devices": {
+        "title": "Associer les appareils",
+        "description": "Sélectionnez un appareil existant pour chaque groupe. Laissez vide pour une association automatique ou un appareil indépendant."
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de lire l’API. Vérifiez l’URL, le réseau et TLS.",
+      "invalid_auth": "Authentification refusée.",
+      "invalid_input": "URL ou identifiants invalides.",
+      "invalid_network": "Réseau CIDR invalide."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "sessions": {
+        "name": "Sessions de visionnage"
+      },
+      "clients": {
+        "name": "Clients IP distincts"
+      },
+      "webrtc": {
+        "name": "Connexions WebRTC"
+      },
+      "mse": {
+        "name": "Connexions MSE"
+      },
+      "rtsp": {
+        "name": "Connexions RTSP"
+      },
+      "other": {
+        "name": "Autres connexions"
+      },
+      "unknown": {
+        "name": "Connexions non identifiées"
+      },
+      "internal": {
+        "name": "Connexions internes"
+      },
+      "consumers": {
+        "name": "Connexions totales"
+      },
+      "producers": {
+        "name": "Producteurs actifs"
+      },
+      "incoming": {
+        "name": "Débit entrant"
+      },
+      "outgoing": {
+        "name": "Débit sortant"
+      },
+      "viewer_outgoing": {
+        "name": "Débit de visionnage"
+      },
+      "video_codec": {
+        "name": "Codec vidéo"
+      },
+      "audio_codec": {
+        "name": "Codec audio"
+      },
+      "protocols": {
+        "name": "Protocoles"
+      },
+      "bytes_recv": {
+        "name": "Octets reçus des connexions actives"
+      },
+      "bytes_send": {
+        "name": "Octets envoyés des connexions actives"
+      },
+      "cameras": {
+        "name": "Caméras"
+      },
+      "streams": {
+        "name": "Flux"
+      },
+      "watched": {
+        "name": "Caméras visionnées"
+      },
+      "response_time": {
+        "name": "Temps de réponse API"
+      }
+    },
+    "binary_sensor": {
+      "watching": {
+        "name": "Visionnage actif"
+      },
+      "main_active": {
+        "name": "Flux principal actif"
+      },
+      "secondary_active": {
+        "name": "Flux secondaire actif"
+      },
+      "stream_available": {
+        "name": "Flux disponible"
+      },
+      "api_available": {
+        "name": "API disponible"
+      }
+    }
+  },
+  "selector": {
+    "installation": {
+      "options": {
+        "auto": "Automatique",
+        "frigate": "Frigate",
+        "standalone": "go2rtc indépendant"
+      }
+    },
+    "auth_type": {
+      "options": {
+        "none": "Aucune",
+        "basic": "HTTP Basic",
+        "bearer": "Bearer",
+        "frigate_cookie": "Cookie de session Frigate"
+      }
+    },
+    "association": {
+      "options": {
+        "auto": "Automatique",
+        "manual": "Manuelle",
+        "independent": "Appareils indépendants"
+      }
+    },
+    "metrics": {
+      "options": {
+        "sessions": "Sessions de visionnage",
+        "clients": "Clients IP distincts",
+        "webrtc": "Connexions WebRTC",
+        "mse": "Connexions MSE",
+        "rtsp": "Connexions RTSP",
+        "other": "Autres connexions",
+        "unknown": "Connexions non identifiées",
+        "internal": "Connexions internes",
+        "consumers": "Connexions totales",
+        "producers": "Producteurs actifs",
+        "incoming": "Débit entrant",
+        "outgoing": "Débit sortant",
+        "viewer_outgoing": "Débit de visionnage",
+        "video_codec": "Codec vidéo",
+        "audio_codec": "Codec audio",
+        "protocols": "Protocoles",
+        "bytes_recv": "Octets reçus des connexions actives",
+        "bytes_send": "Octets envoyés des connexions actives",
+        "cameras": "Caméras",
+        "streams": "Flux",
+        "watched": "Caméras visionnées",
+        "response_time": "Temps de réponse API",
+        "watching": "Visionnage actif",
+        "main_active": "Flux principal actif",
+        "secondary_active": "Flux secondaire actif",
+        "stream_available": "Flux disponible",
+        "api_available": "API disponible"
+      }
+    }
+  }
+}

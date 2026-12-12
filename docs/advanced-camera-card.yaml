@@ -1,0 +1,28 @@
+# Current upstream card syntax; replace both example entity IDs.
+# This card contains one physical camera. Duplicate it per camera, or use
+# camera-specific conditions and sensor mappings in a multi-camera card.
+type: custom:advanced-camera-card
+cameras:
+  - camera_entity: camera.yard
+    live_provider: go2rtc
+status_bar:
+  style: overlay
+automations:
+  - triggers:
+      - trigger: config
+      - trigger: state
+        entity_id: sensor.yard_viewing_sessions
+    actions:
+      # Reset prevents accumulating stale dynamic strings after each poll.
+      # Use a dedicated card if other automations also add dynamic status items.
+      - action: custom:advanced-camera-card-action
+        advanced_camera_card_action: status_bar
+        status_bar_action: reset
+      - action: custom:advanced-camera-card-action
+        advanced_camera_card_action: status_bar
+        status_bar_action: add
+        items:
+          - type: custom:advanced-camera-card-status-bar-icon
+            icon: mdi:eye
+          - type: custom:advanced-camera-card-status-bar-string
+            string: "{{ states('sensor.yard_viewing_sessions') }} sessions"

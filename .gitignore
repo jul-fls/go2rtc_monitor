@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+.devtools/
+.ha-source/
+.ha-test313/
+htmlcov/
+.coverage
+dist/
+*.egg-info/
