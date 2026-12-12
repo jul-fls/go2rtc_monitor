@@ -65,6 +65,7 @@ async def test_setup_discovery_diagnostics_unload(hass):
 async def test_existing_frigate_device_multiple_instances(hass):
     devices, registry = dr.async_get(hass), er.async_get(hass)
     expected = None
+    expected_owner = None
     for number in (1, 2):
         source = MockConfigEntry(
             domain="frigate",
@@ -85,15 +86,18 @@ async def test_existing_frigate_device_multiple_instances(hass):
         )
         if number == 1:
             expected = device
+            expected_owner = source.entry_id
     assert resolve_device(hass, DATA, "yard").id == expected.id
     entry = await setup_monitor(hass)
     own = er.async_entries_for_config_entry(registry, entry.entry_id)
     linked = [entity for entity in own if ":camera:yard:" in entity.unique_id]
     assert linked and all(entity.device_id == expected.id for entity in linked)
     # Source ownership must remain unchanged, including on removal.
-    assert entry.entry_id not in expected.config_entries
+    assert devices.async_get(expected.id).config_entry_id == expected_owner
+    assert expected_owner != entry.entry_id
     assert await hass.config_entries.async_remove(entry.entry_id)
     assert devices.async_get(expected.id) is not None
+    assert devices.async_get(expected.id).config_entry_id == expected_owner
     assert any(e.platform == "frigate" for e in er.async_entries_for_device(registry, expected.id))
 
 

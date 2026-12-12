@@ -33,8 +33,11 @@ async fixtures are handled by pytest-asyncio. Pure async HTTP tests use
 
 The first Linux CI run supplied by the maintainer collected eight HA tests but
 failed during async fixture setup in strict mode; none of those tests ran. Auto
-mode corrects that setup configuration. The complete Linux suite still needs a
-fresh CI run before its outcome can be reported. Manifest ordering is now checked
+mode corrects that setup configuration. The next supplied Linux run reports
+**7 passed, 1 failed**: the remaining failure was a test assertion reading the
+deprecated `DeviceEntry.config_entries` property. It now verifies the source's
+`config_entry_id` before and after monitor removal using a fresh registry lookup.
+A fresh CI run is required to confirm all eight pass. Manifest ordering is now checked
 both directly and after rewriting publication metadata.
 
 ## Prepared, not executed successfully here
