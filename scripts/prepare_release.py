@@ -21,7 +21,9 @@ def main():
     manifest["documentation"] = f"https://github.com/{args.repository}"
     manifest["issue_tracker"] = f"https://github.com/{args.repository}/issues"
     manifest["codeowners"] = [f"@{owner}"]
-    path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    ordered = {key: manifest[key] for key in ("domain", "name")}
+    ordered.update({key: manifest[key] for key in sorted(manifest) if key not in ordered})
+    path.write_text(json.dumps(ordered, indent=2) + "\n")
 
 
 if __name__ == "__main__":

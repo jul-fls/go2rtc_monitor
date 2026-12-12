@@ -6,7 +6,7 @@ Date: 2026-12-13. Workstation: Windows, Python 3.14.0.
 
 | Check | Result |
 | --- | --- |
-| `python -m pytest -q` | 52 passed |
+| `python -m pytest -q` | 54 passed |
 | `python -m ruff check .` | Passed |
 | `python -m ruff format --check .` | Passed |
 | `python -m compileall -q custom_components scripts tests` | Passed |
@@ -27,9 +27,15 @@ Device-mapping contract tests use explicit lightweight registry fakes. They chec
 multi-instance scoping, manual/independent modes, source disappearance and stable
 source IDs across display renames. They do **not** validate the actual HA runtime.
 
-The host's preinstalled pytest-asyncio emits a fixture-loop-scope configuration
-warning during pure tests. The pure async HTTP tests use `asyncio.run` and do not
-depend on that plugin. No runtime aiohttp deprecation warnings remain in the suite.
+Pytest uses asyncio auto mode and function-scoped fixture loops so the HA plugin's
+async fixtures are handled by pytest-asyncio. Pure async HTTP tests use
+`asyncio.run`. No runtime aiohttp deprecation warnings remain in the suite.
+
+The first Linux CI run supplied by the maintainer collected eight HA tests but
+failed during async fixture setup in strict mode; none of those tests ran. Auto
+mode corrects that setup configuration. The complete Linux suite still needs a
+fresh CI run before its outcome can be reported. Manifest ordering is now checked
+both directly and after rewriting publication metadata.
 
 ## Prepared, not executed successfully here
 
